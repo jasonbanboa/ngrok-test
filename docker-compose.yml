@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    ports:
+      - "9999:${EXPRESS_PORT}"
+    environment:
+      - EXPRESS_PORT=${EXPRESS_PORT}
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    command:
+      - "http"
+      - "http://app:3000"
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+    ports:
+      - 4040:4040
